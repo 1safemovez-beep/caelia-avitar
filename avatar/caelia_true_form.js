@@ -214,6 +214,7 @@ function presentIntent(intent) {
   if (intent.action !== 'speak' && 'speechSynthesis' in window) speechSynthesis.cancel();
   stage.classList.remove('is-speaking');
   stage.classList.remove('is-thinking', 'is-listening', 'is-blooming', 'is-bowing', 'is-waving', 'is-walking', 'is-quantum', 'is-celebrating');
+  void stage.offsetWidth;
   switch (intent.action) {
     case 'greet':
       stage.classList.add('is-waving');
