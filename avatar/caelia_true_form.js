@@ -347,6 +347,15 @@ async function showAuth() {
   account = null;
   authPanel.hidden = false;
   accountPanel.hidden = true;
+  document.querySelector('#recoveryCodes').textContent = '';
+  document.querySelector('#recoveryCodesNotice').hidden = true;
+  document.querySelector('#recognitionPhrase').value = '';
+  document.querySelector('#displayName').value = '';
+  document.querySelector('#accountName').textContent = '';
+  document.querySelector('#greeting').textContent = 'I’m here with you.';
+  document.querySelector('#speechCaption').textContent = 'Take a breath. What would you like to do?';
+  document.querySelector('#sayText').value = '';
+  document.querySelector('#passkeyList').replaceChildren();
   document.querySelector('#connectionStatus').textContent = 'Secure account access';
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
