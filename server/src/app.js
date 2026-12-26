@@ -429,7 +429,7 @@ export function createApp({
   app.post('/api/auth/register/verify', authLimiter, async (request, response, next) => {
     try {
       const challenge = consumeChallenge(request, response, 'registration');
-      if (!challenge || !isRecord(request.body)) {
+      if (!challenge || challenge.accountId || !challenge.pendingAccountId || !isRecord(request.body)) {
         return response.status(400).json({ error: 'Registration expired. Start again.' });
       }
       const verification = await webAuthn.verifyRegistrationResponse({
