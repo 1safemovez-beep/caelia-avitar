@@ -230,6 +230,8 @@ if (preferred) u.voice = preferred;
 u.onstart = () => {
   state.talking = true;
   speech.classList.add("show");
+  mouth.style.transformBox = "fill-box";
+  mouth.style.transformOrigin = "center";
   mouth.animate([
     {transform:"scaleY(1)"},
     {transform:"scaleY(1.9)"},
